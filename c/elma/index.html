@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Content calendar | Ahmad Terro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0d0d;--paper:#f7f5f0;--alt:#efebe3;--gold:#b89a5e;--hgold:#c8a96a;--soft:#6f6a60;--line:#e2ddd2}
+*{box-sizing:border-box;margin:0}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+.top{background:var(--ink);color:#f7f5f0;padding:28px 24px 30px}
+.top .lbl{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--hgold)}
+.top h1{font-family:'Playfair Display',serif;font-size:clamp(28px,6vw,44px);font-weight:900;margin-top:8px}
+.wrap{max-width:1000px;margin:0 auto;padding:24px}
+.lock{max-width:380px;margin:60px auto;text-align:center}
+.lock h2{font-family:'Playfair Display',serif;font-size:28px}
+.lock p{color:var(--soft);margin:10px 0 22px;font-weight:300}
+.lock input{width:100%;padding:14px;border:1px solid var(--line);background:#fff;font:inherit;font-size:16px;border-radius:4px}
+.lock button,.nav button{margin-top:12px;width:100%;min-height:48px;background:var(--ink);color:var(--paper);border:0;font:500 13px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:4px}
+.err{color:#b3261e;margin-top:12px;min-height:20px;font-size:14px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.nav h2{font-family:'Playfair Display',serif;font-size:26px}
+.nav button{width:auto;margin:0;padding:0 16px;min-height:40px}
+.nav button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.dh{font-size:12px;color:var(--soft);text-align:center;padding-bottom:4px}
+.d{min-height:92px;border:1px solid var(--line);border-radius:4px;padding:5px;background:#fff;display:flex;flex-direction:column;gap:3px}
+.d.x{visibility:hidden}
+.d.t{border-color:var(--gold)}
+.n{font-size:12px;color:var(--soft)}
+.chip{font-size:12px;line-height:1.3;padding:3px 5px;border-left:3px solid var(--k);background:var(--alt);border-radius:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0 26px;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:10px}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:110px 90px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--k);padding:12px 14px;border-radius:4px;font-size:15px}
+.row .dt{font-weight:500}.row .ty{color:var(--soft)}
+.st{font-size:12px;padding:3px 9px;border-radius:20px;background:var(--alt);white-space:nowrap}
+.empty{background:#fff;border:1px dashed var(--line);padding:22px;text-align:center;color:var(--soft);border-radius:4px}
+.foot{margin-top:34px;font-size:13px;color:var(--soft)}
+@media(max-width:640px){.d{min-height:54px;padding:3px}.chip{font-size:0;height:7px;padding:0;border-left:0;background:var(--k)}.row{grid-template-columns:1fr auto;gap:4px 10px}.row .dt{grid-column:1;grid-row:1}.row .st{grid-column:2;grid-row:1;justify-self:end}.row .ty{grid-column:1/-1;grid-row:2}.row .tt{grid-column:1/-1;grid-row:3}}
+</style>
+</head>
+<body>
+<header class="top"><p class="lbl">Ahmad Terro · Content calendar</p><h1 id="who">Your content calendar</h1></header>
+<main class="wrap" id="app">
+  <form class="lock" id="lock">
+    <h2>Private page</h2>
+    <p>Enter the password Ahmad sent you to see your content calendar.</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+    <button type="submit">Open calendar</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+</main>
+<script>
+var BOX = {"s": "hp0+afUyA84id6wdH6GMow==", "i": "rjXEsA6u58JShdLn", "c": "Mjyt6rz6Gb7DM+lV51ktd1rAs6KMxdK8MeNigX8rrIx6nMQNjk51SEFgkm+K35KLEzkmFDq0ytgJIuOC5Ui2IPoIjqRCXwd+oIX+Y43beJT7", "n": 250000};
+var MN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var SC = {"Idea":"#b8b2a5","Script":"#4f8fd6","Shot":"#4f8fd6","Editing":"#c8a96a","Client review":"#c8a96a","Approved":"#3f9e7a","Scheduled":"#3f9e7a","Posted":"#0d0d0d"};
+function b(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function col(st){return SC[st]||"#b8b2a5"}
+async function open_(pw){
+  var k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  var key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b(BOX.s), iterations:BOX.n, hash:"SHA-256"}, k, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  var pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b(BOX.i)}, key, b(BOX.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+var D, months, mi;
+function show(data){
+  D = data;
+  document.getElementById("who").textContent = data.client;
+  document.title = data.client + " | Content calendar";
+  var set = {}; data.posts.forEach(function(p){ set[p.date.slice(0,7)] = 1 });
+  var now = new Date(), cm = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0");
+  set[cm] = 1;
+  months = Object.keys(set).sort();
+  mi = months.indexOf(cm);
+  draw();
+}
+function draw(){
+  var ym = months[mi], Y = +ym.slice(0,4), M = +ym.slice(5,7) - 1;
+  var ps = D.posts.filter(function(p){ return p.date.slice(0,7) === ym });
+  var first = new Date(Y, M, 1), days = new Date(Y, M+1, 0).getDate(), off = (first.getDay()+6)%7;
+  var now = new Date(), today = (now.getFullYear()===Y && now.getMonth()===M) ? now.getDate() : 0;
+  var g = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(d){return '<div class="dh">'+d+'</div>'}).join("") + '<div class="d x"></div>'.repeat(off);
+  for (var d = 1; d <= days; d++) {
+    var ds = ym + "-" + String(d).padStart(2,"0");
+    g += '<div class="d'+(d===today?' t':'')+'"><span class="n">'+d+'</span>' + ps.filter(function(p){return p.date===ds}).map(function(p){
+      return '<div class="chip" style="--k:'+col(p.stage)+'" title="'+esc(p.type+": "+(p.title||"Untitled"))+'">'+esc((p.type||"")[0]||"")+' · '+esc(p.title||"Untitled")+'</div>'}).join("") + '</div>';
+  }
+  var used = {}; ps.forEach(function(p){ used[p.stage||"Idea"] = 1 });
+  var legend = Object.keys(used).map(function(s){return '<span><i style="background:'+col(s)+'"></i>'+esc(s)+'</span>'}).join("");
+  var list = ps.length ? ps.map(function(p){
+    var dt = new Date(p.date+"T12:00:00");
+    return '<div class="row" style="--k:'+col(p.stage)+'"><span class="dt">'+dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+'</span><span class="ty">'+esc(p.type)+'</span><span class="tt">'+esc(p.title||"Untitled")+'</span><span class="st">'+esc(p.stage||"Idea")+'</span></div>'}).join("")
+    : '<div class="empty">No posts planned for '+MN[M]+' yet.</div>';
+  document.getElementById("app").innerHTML =
+    '<div class="nav"><button id="pv" '+(mi>0?'':'disabled')+' aria-label="Previous month">‹</button><h2>'+MN[M]+' '+Y+'</h2><button id="nx" '+(mi<months.length-1?'':'disabled')+' aria-label="Next month">›</button></div>' +
+    '<div class="cal">'+g+'</div><div class="legend">'+legend+'</div>' +
+    '<h3>'+ps.length+' post'+(ps.length===1?'':'s')+' in '+MN[M]+'</h3><div class="list">'+list+'</div>' +
+    '<p class="foot">'+(D.updated?'Last updated '+esc(D.updated)+'. ':'')+'Questions? <a href="https://wa.me/message/CTE4H7VMB7ICD1" target="_blank" rel="noopener" style="color:inherit">Message Ahmad on WhatsApp</a>.</p>';
+  document.getElementById("pv").onclick = function(){ if(mi>0){mi--;draw()} };
+  document.getElementById("nx").onclick = function(){ if(mi<months.length-1){mi++;draw()} };
+}
+async function tryOpen(pw, quiet){
+  try { var data = await open_(pw); sessionStorage.setItem("cal-pw", pw); show(data); }
+  catch(e){ if(!quiet) document.getElementById("err").textContent = "Wrong password. Please try again."; sessionStorage.removeItem("cal-pw"); }
+}
+document.getElementById("lock").onsubmit = function(e){ e.preventDefault(); document.getElementById("err").textContent = ""; tryOpen(document.getElementById("pw").value, false); };
+var saved = sessionStorage.getItem("cal-pw"); if (saved) tryOpen(saved, true);
+</script>
+</body>
+</html>

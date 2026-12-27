@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Content calendar | Ahmad Terro</title>
+<title>Content calendar | AJT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -35,17 +35,17 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);m
 .legend{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0 26px;font-size:13px;color:var(--soft)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:10px}
-.list{display:grid;gap:8px}
+.list{display:grid;gap:8px}.wk{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:14px 0 2px}.wk:first-child{margin-top:0}
 .row{display:grid;grid-template-columns:110px 90px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--k);padding:12px 14px;border-radius:4px;font-size:15px}
 .row .dt{font-weight:500}.row .ty{color:var(--soft)}
 .st{font-size:12px;padding:3px 9px;border-radius:20px;background:var(--k);color:#fff;font-weight:600;white-space:nowrap}
 .empty{background:#fff;border:1px dashed var(--line);padding:22px;text-align:center;color:var(--soft);border-radius:4px}
 .foot{margin-top:34px;font-size:13px;color:var(--soft)}
-@media(max-width:640px){.d{min-height:54px;padding:3px}.chip{font-size:8px;line-height:1.2;padding:2px;border-left:3px solid var(--k);white-space:normal;word-break:normal;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;max-height:calc(4.8em + 4px);-webkit-box-orient:vertical;margin-top:2px}.chip .tl{display:none}.row{grid-template-columns:1fr auto;gap:4px 10px}.row .dt{grid-column:1;grid-row:1}.row .st{grid-column:2;grid-row:1;justify-self:end}.row .ty{grid-column:1/-1;grid-row:2}.row .tt{grid-column:1/-1;grid-row:3}}
+@media(max-width:640px){.cal,.legend{display:none}.row{grid-template-columns:58px 1fr auto;gap:6px 10px;align-items:center}.row .dt{grid-column:1;grid-row:1/3;font-size:15px;font-weight:600;line-height:1.2}.row .wd{display:block;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}.row .tt{grid-column:2/4;grid-row:1;font-weight:600}.row .ty{grid-column:2;grid-row:2}.row .st{grid-column:3;grid-row:2;justify-self:end}}
 </style>
 </head>
 <body>
-<header class="top"><p class="lbl">Ahmad Terro · Content calendar</p><h1 id="who">Your content calendar</h1></header>
+<header class="top"><p class="lbl">AJT · Content calendar</p><h1 id="who">Your content calendar</h1></header>
 <main class="wrap" id="app">
   <form class="lock" id="lock">
     <h2>Private page</h2>
@@ -56,7 +56,7 @@ h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:10px}
   </form>
 </main>
 <script>
-var BOX = {"s": "p60DQsTU71TTeys9crwbYg==", "i": "ZadP8KfkhMCE5qoD", "c": "SlqbIuvzL+5DvH9e+d6eETKkKrswhaMnTJhTbecSuFM9RyD8sNXG1gtiDv/Xnn4dpfOGEN+q/Wq0MEsF6m41sPaxJDx48oQ29mvCvAQTzQ+fHQCsht9fWYxj8bumLo5cvYaY16DTGpQotcXAbNWmwJAfrwQOR5Wi9wOLbea1vZKvnRze2vERMzq7myHyiDvRyLBVCTA0ckAG9ft1i0340OIWHMoLeLxOg90Kyae8+9lod2oHpjiKWaLRIbJjMslypIqmw3RRCU3188QLd4b7T66+oiqUr+S5YhJ/Qz7W2NcAvd+dKQSuNkwyHkxEUTmSJad2EgmLogLzO5Rs1r0KXUN8rBF5l1mZ7+jXRyNAQBW1Ux0WkUAC8PbRtzUuH2wcgQ6DXI081l4ggWywjpHsm+UBbwj5SvmzJqWBQozwsgHGiGOgePwMlv0XBbqW4S6cmxQaPNxl6eF4d7A5yG+w0AtceEF9Q8w3ype9vGIpocHzOGRWRDiwo173xWO1LqblnFUmAYSNHvz28o2AhQYhC+68FOZhxsit3Fb/kMLSjVHxoCcuNqCDaLHKbIHS80djFOJgn/qZCpcOZdlNd4pnXAMCk/khwnitywoAgo2BBiCkDwDC6tZv5GTP7ylfsENeXxAUXYgTpgwYf5gUIJJ3mw5OVCwIUx31JzPVjqgFVZxoWlEZoTbAXxzweHBFdQNs51gLrh8QE4ypse/7yfHypmEtmkHQXk1CHUSDH1NGbTGlSwrsHKtjZBp49PNGhvuRYn9G8qzvgeYBqpFbBhoCgxj17VlOxna19aAf29ALjWYv6xLVjvMkjwjaZCr83wwwvalDRLwtMQrSNCTXUjlJ8MjSuDbf1fC9R/3Dml7ed3cax89Uw/sOAIo/ELl4PIoy9hFl//yNqPujuVL3JHpLltYBjHLe8OoDOz8OPVzvS3CpvtGSk5+taPk+plzQegtBdCH+qfsCwcWkrgYALvL/XBNtzerptlw7WonU9H0vONBfaiJ5JfArTXT57HsNZ6/x3ejvFVg6wF3+H5JJVTXHuKX49XxmIRKD4Yb8G4r1nIStr98+1aRIsWJi+goT9VykAus0Zcv7q7Nu0KSDhabastIj4yh1uGcpQqsktOLdhx/wKUNb/MuXns3uAUtvGj2NS1An0YTmP6TRZwlWesM+dMyvePqMT2ElPwmUCJoenb7eAVSmvncaoYVVBevxpTIWC/8ITWakHKe3/+6MsFb7aYuSzNhox/N8s6tMLGQeOCHv1u6GaDCnRsAzp8f5lN7JiqFnnrXB2w3dfUHNNYBwGmbGwWqMyb7AsafHZQYpi3n/OwSB3dDBst+n92LgAwhn+lpR00aL8BTxvMYE27vzA4QjTMxWI9bPiOsla1vhqqzS6FJ8sXljzr8teTLvHCe/OxH/ytm/iaHj8yCtp34yhJAIBihzAabBeJPLuRDZ7AV+BGoJFi9VwB+EJeU7jhACghxHq49Jt6jbtRqAmDYV/c71ToezN8sKB1UU99p9kVg3RdkUseYKooIrrnL9tA0MfU+fyS1ALp1w7ODaGyNocpprdWIZbqEx8tSwM2ZStzpzLy3Xvw42UwmUlnLs7SLnkECQhT3conQiUYrK978L/rmeUW8PVNaBWNaj2daeULA3+w0mF4GH2EHUeH8ZVp7GPWx3P4Lo+Yka3mIlSWSFNZg0b+9lZemE53CDtOlJHUxiBXh2X1gKLz3eHvn6fdmXOBtmi5hTB7Ek5xNN73Xx5EMs+2CcDm3Mzel/ymJG9CQA0quGqGtFRo4v2qSXwSVFIXLzR/F5/SP1sPge/D0qVMI=", "n": 250000};
+var BOX = {"s": "5OdAcOsgQHsRQA6/1os7Mg==", "i": "BmAis78+FVVhCotX", "c": "JU+u47NGR11nrNi7iPNZ92H+o3NWlSkbcr4STLtRj4W9NKfKXr1RVkIeFvf5qJ9HTE0cAwoMY77DfuzIIi9tn6ehR4zyz0D1suFyetn8iOBJ/Gur3xHdmBt8vFq9TdLDBQ62v/Lipfo5VbyN6ezQtkSrHbo7DQHWqVUfmQyWJ/AFZ6zAbk5RoONWNouebKap79oqOhNDR/JV8mnNKXgiJMjFPF6+Adh866728/rf6/3xMZ2N/pFRiy7kJuuoFYmynMa8V/C/WItsPp4i9WL1d+HY38VQZIf0I/p8W6QxyaXLVy8WQ1Q6Ys0nIjHZr2lxR8054MfFdE+2GxrcOEWCRfU5mxVUHZp2PWmggW7SkjTJk5pKC/a57KgGr9ivYI8Mbv97jHGutDJHRmzp57nfm6kTemgdLZ3oDRRaZs4Zo1McKgG0T4WdqWojObeRcH1yFOtYYrLmuqwri261gHZpy1kfuOVMHGKN4Xe8UfH7Uu4JpkNS0SEU08CIJD+NxQn4R0LFGp3eY4qQq6Q8luYopaByKi5TssKZRIx6oJnEvPDdWS5PlHSwSsXpA5wJ32e2eZYdiI8shUVaRSm+pt1+WLfhg0TqYiIu6cPr105J9w4D+dUNRvwOzOvjlCiq/wqgootxcYUjzFrmsbvrwReMnGVuwgK+3JXSMa8DBDW/sTtT929ByHpFqZTIRhWl22JuGxOOZQTb3EL7+qKi2epknjqC5SXw23niZ0XZ2mhCdBoZZo5lBdlehg/WA0EjhsIymy3QQpK2fJrpsnaMifpvlGabS4U7WgCAFTGKkyscOoxkYuCOUqifzXKvZzXHn4lzlPHjxUkB/dTFr+6mIhlCWKG/8sh1vl5k05s9aM9aNqaKhD6zF3BxYWLzOwmWhzHZUhg7LnSOwvqT7o3BuHF8Yc6Dqk1kLzrJprF20+UxLgZjMBogd1wVgHvLjHIeqq4kmRFziHI9sdPIIPVFpcrq2yKJNJws8Jyg9JRHmuLEeyIKPVLYvXOTiGnlNBpdDUQDnwRxDldH7oMt4F/EM/FvR545QXbdpbOPRDF2O2z/lQy7rS7IAavKQgWmukBzKlhbi0tMH6HqRmooxfuw9n6qUPNpJi3aUZn5TK4l3lszLLdLwMTAeS4RD9QrD97JeUj/PyGbdBkV0DPnUxoAbQhZAk13MdEYzGsQ3Bvf/kYDUb5+T541IYP6+DbJCRYSf2oTKQ3PFOe3Gp7/LvM3d2LZi0Yd3yVD2g+aNo1OGRYkKaDaOu36OUUv0CAbdipTv5okWzVVlLSKNcfytiwmaR2a6ma+EvJRxaBNBk5SS+TWbR8i4qnnJNSq7ayi1ZFt5lN7bS1h+2rZaXhYJQyUpfI+1TKs1yPaMIkoJDQsLG6pkQXG5eNAAt5BXKPvj1xR5XvRqKswmBa8EAK2aD520VGc5/kEd2fUuezj6RA4Li4K1nM8BGajq1dKh9EG80KD0PVYaYXgeb5e/uyOm2wbWitcU6q21xliqccHwNyNdmGDIYEhwfcidlby7ujYj/UpYl9g3n0TZM6Nr1aIKUsG5ydfDuDllmZoLOYP5RQJaeNPDb/Aj1Fnyz2vUwhKYc31RDxDEhzdxPirR/dxTyyZ7Y6xiIPsjtD44xs0/B6Lws02/hEuNKNMegTaWaBRkCAbNQN+5Y68eNmbAshqfBq7w0+l1fwgkCGOi6/B41UZVEhMVeruniWorJgqXGll8JUZyi4NsP5MA6UIIFHK/CvjR5seTj3kM7dIt88QtNiIsnWfEBrPBdlTy3AhG+YupfqnK8XT/UpRAfwu5lF1GNCpEubfN44=", "n": 250000};
 var MN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 var TC = {"Reel":["#3d7fd1","#dbe8f8"],"Carousel":["#2f9a6f","#d6efe4"],"Story":["#9a62c8","#ece0f6"]};
 function tc(t){return TC[t]||TC.Reel}
@@ -97,10 +97,16 @@ function draw(){
   var used = {}; ps.forEach(function(p){ used[p.stage||"Idea"] = 1 });
   var types = {}; ps.forEach(function(p){types[p.type||'Reel']=1});
   var legend = Object.keys(types).map(function(t){return '<span><i style="background:'+tc(t)[0]+'"></i>'+esc(t)+'</span>'}).join('');
+  var wk = -1;
   var list = ps.length ? ps.map(function(p){
+    var dd = +p.date.slice(8,10), w = Math.floor((dd - 1 + off) / 7), hd = '';
+    if (w !== wk) { wk = w; var a1 = Math.max(1, w*7 - off + 1), a2 = Math.min(days, w*7 - off + 7);
+      hd = '<div class="wk">'+a1+(a2>a1?'–'+a2:'')+' '+MN[M].slice(0,3)+'</div>'; }
+    return hd + rowHtml(p);
+  }).join("") : '<div class="empty">No posts planned for '+MN[M]+' yet.</div>';
+  function rowHtml(p){
     var dt = new Date(p.date+"T12:00:00");
-    return '<div class="row" style="--k:'+col(p.stage)+'"><span class="dt">'+dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+'</span><span class="ty"><b style="background:'+tc(p.type)[0]+';color:#fff;font-weight:600;font-size:12px;padding:3px 9px;border-radius:20px">'+esc(p.type)+'</b></span><span class="tt">'+esc(p.title||"Untitled")+'</span><span class="st">'+esc(p.stage||"Idea")+'</span></div>'}).join("")
-    : '<div class="empty">No posts planned for '+MN[M]+' yet.</div>';
+    return '<div class="row" style="--k:'+col(p.stage)+'"><span class="dt"><span class="wd">'+dt.toLocaleDateString("en-GB",{weekday:"short"})+'</span> '+dt.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+'</span><span class="ty"><b style="background:'+tc(p.type)[0]+';color:#fff;font-weight:600;font-size:12px;padding:3px 9px;border-radius:20px">'+esc(p.type)+'</b></span><span class="tt">'+esc(p.title||"Untitled")+'</span><span class="st">'+esc(p.stage||"Idea")+'</span></div>'}
   document.getElementById("app").innerHTML =
     '<div class="nav"><button id="pv" '+(mi>0?'':'disabled')+' aria-label="Previous month">‹</button><h2>'+MN[M]+' '+Y+'</h2><button id="nx" '+(mi<months.length-1?'':'disabled')+' aria-label="Next month">›</button></div>' +
     '<div class="cal">'+g+'</div><div class="legend">'+legend+'</div>' +

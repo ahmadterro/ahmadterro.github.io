@@ -33,15 +33,15 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);m
 .n{font-size:12px;color:var(--soft)}
 .chip{font-size:12px;line-height:1.3;padding:3px 5px;border-left:3px solid var(--k);background:var(--b,var(--alt));color:#1a1a1a;border-radius:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0 26px;font-size:13px;color:var(--soft)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend .tip{display:none}@media(max-width:640px){.legend .tip{display:inline}}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:10px}
-.list{display:grid;gap:8px}.wk{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:14px 0 2px}.wk:first-child{margin-top:0}
+.list{display:grid;gap:8px}.row.hl{box-shadow:0 0 0 2px var(--k);transition:box-shadow .2s}.wk{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:14px 0 2px}.wk:first-child{margin-top:0}
 .row{display:grid;grid-template-columns:110px 90px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--k);padding:12px 14px;border-radius:4px;font-size:15px}
 .row .dt{font-weight:500}.row .ty{color:var(--soft)}
 .st{font-size:12px;padding:3px 9px;border-radius:20px;background:var(--k);color:#fff;font-weight:600;white-space:nowrap}
 .empty{background:#fff;border:1px dashed var(--line);padding:22px;text-align:center;color:var(--soft);border-radius:4px}
 .foot{margin-top:34px;font-size:13px;color:var(--soft)}
-@media(max-width:640px){.cal,.legend{display:none}.row{grid-template-columns:58px 1fr auto;gap:6px 10px;align-items:center}.row .dt{grid-column:1;grid-row:1/3;font-size:15px;font-weight:600;line-height:1.2}.row .wd{display:block;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}.row .tt{grid-column:2/4;grid-row:1;font-weight:600}.row .ty{grid-column:2;grid-row:2}.row .st{grid-column:3;grid-row:2;justify-self:end}}
+@media(max-width:640px){.d{min-height:46px;padding:3px}.chip{font-size:0;height:7px;padding:0;border-left:0;background:var(--k);margin-top:3px}.d.has{cursor:pointer}.row{grid-template-columns:58px 1fr auto;gap:6px 10px;align-items:center}.row .dt{grid-column:1;grid-row:1/3;font-size:15px;font-weight:600;line-height:1.2}.row .wd{display:block;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}.row .tt{grid-column:2/4;grid-row:1;font-weight:600}.row .ty{grid-column:2;grid-row:2}.row .st{grid-column:3;grid-row:2;justify-self:end}}
 </style>
 </head>
 <body>
@@ -56,7 +56,7 @@ h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:10px}
   </form>
 </main>
 <script>
-var BOX = {"s": "5OdAcOsgQHsRQA6/1os7Mg==", "i": "BmAis78+FVVhCotX", "c": "JU+u47NGR11nrNi7iPNZ92H+o3NWlSkbcr4STLtRj4W9NKfKXr1RVkIeFvf5qJ9HTE0cAwoMY77DfuzIIi9tn6ehR4zyz0D1suFyetn8iOBJ/Gur3xHdmBt8vFq9TdLDBQ62v/Lipfo5VbyN6ezQtkSrHbo7DQHWqVUfmQyWJ/AFZ6zAbk5RoONWNouebKap79oqOhNDR/JV8mnNKXgiJMjFPF6+Adh866728/rf6/3xMZ2N/pFRiy7kJuuoFYmynMa8V/C/WItsPp4i9WL1d+HY38VQZIf0I/p8W6QxyaXLVy8WQ1Q6Ys0nIjHZr2lxR8054MfFdE+2GxrcOEWCRfU5mxVUHZp2PWmggW7SkjTJk5pKC/a57KgGr9ivYI8Mbv97jHGutDJHRmzp57nfm6kTemgdLZ3oDRRaZs4Zo1McKgG0T4WdqWojObeRcH1yFOtYYrLmuqwri261gHZpy1kfuOVMHGKN4Xe8UfH7Uu4JpkNS0SEU08CIJD+NxQn4R0LFGp3eY4qQq6Q8luYopaByKi5TssKZRIx6oJnEvPDdWS5PlHSwSsXpA5wJ32e2eZYdiI8shUVaRSm+pt1+WLfhg0TqYiIu6cPr105J9w4D+dUNRvwOzOvjlCiq/wqgootxcYUjzFrmsbvrwReMnGVuwgK+3JXSMa8DBDW/sTtT929ByHpFqZTIRhWl22JuGxOOZQTb3EL7+qKi2epknjqC5SXw23niZ0XZ2mhCdBoZZo5lBdlehg/WA0EjhsIymy3QQpK2fJrpsnaMifpvlGabS4U7WgCAFTGKkyscOoxkYuCOUqifzXKvZzXHn4lzlPHjxUkB/dTFr+6mIhlCWKG/8sh1vl5k05s9aM9aNqaKhD6zF3BxYWLzOwmWhzHZUhg7LnSOwvqT7o3BuHF8Yc6Dqk1kLzrJprF20+UxLgZjMBogd1wVgHvLjHIeqq4kmRFziHI9sdPIIPVFpcrq2yKJNJws8Jyg9JRHmuLEeyIKPVLYvXOTiGnlNBpdDUQDnwRxDldH7oMt4F/EM/FvR545QXbdpbOPRDF2O2z/lQy7rS7IAavKQgWmukBzKlhbi0tMH6HqRmooxfuw9n6qUPNpJi3aUZn5TK4l3lszLLdLwMTAeS4RD9QrD97JeUj/PyGbdBkV0DPnUxoAbQhZAk13MdEYzGsQ3Bvf/kYDUb5+T541IYP6+DbJCRYSf2oTKQ3PFOe3Gp7/LvM3d2LZi0Yd3yVD2g+aNo1OGRYkKaDaOu36OUUv0CAbdipTv5okWzVVlLSKNcfytiwmaR2a6ma+EvJRxaBNBk5SS+TWbR8i4qnnJNSq7ayi1ZFt5lN7bS1h+2rZaXhYJQyUpfI+1TKs1yPaMIkoJDQsLG6pkQXG5eNAAt5BXKPvj1xR5XvRqKswmBa8EAK2aD520VGc5/kEd2fUuezj6RA4Li4K1nM8BGajq1dKh9EG80KD0PVYaYXgeb5e/uyOm2wbWitcU6q21xliqccHwNyNdmGDIYEhwfcidlby7ujYj/UpYl9g3n0TZM6Nr1aIKUsG5ydfDuDllmZoLOYP5RQJaeNPDb/Aj1Fnyz2vUwhKYc31RDxDEhzdxPirR/dxTyyZ7Y6xiIPsjtD44xs0/B6Lws02/hEuNKNMegTaWaBRkCAbNQN+5Y68eNmbAshqfBq7w0+l1fwgkCGOi6/B41UZVEhMVeruniWorJgqXGll8JUZyi4NsP5MA6UIIFHK/CvjR5seTj3kM7dIt88QtNiIsnWfEBrPBdlTy3AhG+YupfqnK8XT/UpRAfwu5lF1GNCpEubfN44=", "n": 250000};
+var BOX = {"s": "gD1vbmQPwG1dfWMVs32gjQ==", "i": "PyuWA6AieMS5sypV", "c": "Hp16v7IrPma4Irfa01bwM/T5vKhmu+b4EJZuhK2WABhzlvTaO5bx3Ugrn9/IyAX8XI7jowYP4Ot/gol7YwrUjNSyR7qC43bUMiEATzCuMlRvMutPSl7S738FfC62X45VoD0xY7Pr8PFXGjrsBkNUprUv2TOGqepCxzl2g0SCeMTTJuv7InpeFgtZLUM7li8tyycgbmdpU6AEiyBK7umCF67cp9N4ELCNrsLkYhl0TcV81aWmvT16JttcbFxDHdDiEdPcmPEjpNZI3E98x/RGqNIcmF+6JVpGgLxNHvhLTKGVSum30NES3Yxmx+oJxvujIEk3NQi70oreEdF0ypICx1+CWkn6aRiwM1QLGSYnQ4l6syjvGX3aR6UUm/4Map/tclGLMxFk+eht633dfdTOxSKrZCozVSXZKxBxY1nUC80dM2vMMhXsaKcH8YQgX+u9QoIIjtlNhSCSUuO5s3OSQR07OZjMebcozhIfJfuwWh5jOwcf0qftV4EDMbPHi54Z+38jddr/0v+W6GZJ/8jPnzD3DKMS0usQc+gs3IxTv9/amcFbVhB9nOjIw5q9QR6gV+GJzYst7YB2/LcdibdV9SVZLw1rjmCBRZJPaVRWMkha421shKwlBZCvxeO2XA3A0cEvF/LHvCZstobrwq82Mza+KwcG0cg5ufY2lfV6WkepqkIxnKY+ZCpU/AJr6gDSD7JFXFWRjik8c/EDDXh8XQxnP/XffAGPqT15ZGv1t6EWzuHphSXViPUG/+wGnZk510s+2juLI+EljQNlSIoPDyJNnx3jc0utgfnUuss1b+76dSica7bGRmwCpyNoHmKMKsG0ghQ13GXThwH7W3Xvnftvrdo1MEgR5E2o/lDEBMZ8z/Oi2mlkjV+K7CodZkY+eeEXr+aVxhGJ7UN2P4HEvs9Mr3Ht0J7EmEHe3757WybIUmK/Dnw9jlufs6fzai3uReY+L89PeXGQOr4vdiUyFVDripCf8yMhtZ/rWsmQx+BR0dXmyGXu7YKpRtk0E8xhkmbvs4+/qrepU/ZikzF+MgMy5vwsZoWtiY9WNjwRh0XvDXtbQattEOtkFLhr+BPm0MMfJs5+oIJ8emCbXZ2o1eHw4xCQ3RGhD4vuolxGIMufh3YgFdDNLTfatQbB1dLkHQZX7J2eNgzvw36mvMPULSNBhIntWcJFe5TNGRIapQBJzPEeanZGfEnZB0hA7lw4lWMNOd+UL/cRKSUh89aj+nLxOPoBpx6gGNYCOsitQ6s26PgjflPyET7XOgJTCpads9oLxJfKy3zK00FsIxwG54TuCHLs0hI3TUaJFTy8Uspzdyyrr28q0PID57awQvxjucxiS+UZ8CaDWE2jYEl9OcK8Z5XUTy2fzUJUNtICyw4bc22ineDSlQNQ5e6LVlzZbogqKljByaVPbKp0+RVWk38Iq/s/SO5F2lc5Mgbzj9MriyjnXeLOrLCnWTBYMXSxgPqVL3dz+YC8azaDRSKWDHCAXa0eDVVQnhjx2KI1IQrsN3VuM1kkajsCTbBWRaYFGBjGAWEdx/2n1qZtcuWndMlSeclMoGOHRQGMyPv5wyr7VB7B7wis7WBa6AkYwhPakReWE6rRFXaS7Gh5n/PwhfxJB4/uoZseWPttaogB6W/sPTagAa5Qd4z+AiN9REv0IEa5SVTvMMFtsHbmkZXsM6W4h7bKZiPR5S/efwOG34yg5W0E+LdsdBlQ+up+j7gGswM6/wpuzOkfwFljyoswas/T85atSTd8iPfZ9lK6YuHG324svPY6gRwHbgunaUFPCQ3v4ckSW+r0pPPg8vAFzuc=", "n": 250000};
 var MN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 var TC = {"Reel":["#3d7fd1","#dbe8f8"],"Carousel":["#2f9a6f","#d6efe4"],"Story":["#9a62c8","#ece0f6"]};
 function tc(t){return TC[t]||TC.Reel}
@@ -91,7 +91,8 @@ function draw(){
   var g = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(d){return '<div class="dh">'+d+'</div>'}).join("") + '<div class="d x"></div>'.repeat(off);
   for (var d = 1; d <= days; d++) {
     var ds = ym + "-" + String(d).padStart(2,"0");
-    g += '<div class="d'+(d===today?' t':'')+'"><span class="n">'+d+'</span>' + ps.filter(function(p){return p.date===ds}).map(function(p){
+    var hasP = ps.some(function(p){return p.date===ds});
+    g += '<div class="d'+(d===today?' t':'')+(hasP?' has':'')+'" data-ds="'+ds+'"><span class="n">'+d+'</span>' + ps.filter(function(p){return p.date===ds}).map(function(p){
       return '<div class="chip" style="--k:'+tc(p.type)[0]+';--b:'+tc(p.type)[1]+';border-left-color:'+col(p.stage)+'" title="'+esc(p.type+": "+(p.title||"Untitled"))+'">'+'<span class="tl">'+esc((p.type||"")[0]||"")+' · </span>'+esc(p.title||"Untitled")+'</div>'}).join("") + '</div>';
   }
   var used = {}; ps.forEach(function(p){ used[p.stage||"Idea"] = 1 });
@@ -106,12 +107,15 @@ function draw(){
   }).join("") : '<div class="empty">No posts planned for '+MN[M]+' yet.</div>';
   function rowHtml(p){
     var dt = new Date(p.date+"T12:00:00");
-    return '<div class="row" style="--k:'+col(p.stage)+'"><span class="dt"><span class="wd">'+dt.toLocaleDateString("en-GB",{weekday:"short"})+'</span> '+dt.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+'</span><span class="ty"><b style="background:'+tc(p.type)[0]+';color:#fff;font-weight:600;font-size:12px;padding:3px 9px;border-radius:20px">'+esc(p.type)+'</b></span><span class="tt">'+esc(p.title||"Untitled")+'</span><span class="st">'+esc(p.stage||"Idea")+'</span></div>'}
+    return '<div class="row" data-ds="'+p.date+'" style="--k:'+col(p.stage)+'"><span class="dt"><span class="wd">'+dt.toLocaleDateString("en-GB",{weekday:"short"})+'</span> '+dt.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+'</span><span class="ty"><b style="background:'+tc(p.type)[0]+';color:#fff;font-weight:600;font-size:12px;padding:3px 9px;border-radius:20px">'+esc(p.type)+'</b></span><span class="tt">'+esc(p.title||"Untitled")+'</span><span class="st">'+esc(p.stage||"Idea")+'</span></div>'}
   document.getElementById("app").innerHTML =
     '<div class="nav"><button id="pv" '+(mi>0?'':'disabled')+' aria-label="Previous month">‹</button><h2>'+MN[M]+' '+Y+'</h2><button id="nx" '+(mi<months.length-1?'':'disabled')+' aria-label="Next month">›</button></div>' +
-    '<div class="cal">'+g+'</div><div class="legend">'+legend+'</div>' +
+    '<div class="cal">'+g+'</div><div class="legend">'+legend+'<span class="tip">Tap a day to see its post</span></div>' +
     '<h3>'+ps.length+' post'+(ps.length===1?'':'s')+' in '+MN[M]+'</h3><div class="list">'+list+'</div>' +
     '<p class="foot">'+(D.updated?'Last updated '+esc(D.updated)+'. ':'')+'Questions? <a href="https://wa.me/message/CTE4H7VMB7ICD1" target="_blank" rel="noopener" style="color:inherit">Message Ahmad on WhatsApp</a>.</p>';
+  Array.prototype.forEach.call(document.querySelectorAll(".d.has"), function(el){ el.onclick = function(){
+    var r = document.querySelector('.row[data-ds="'+el.dataset.ds+'"]'); if(!r) return;
+    r.scrollIntoView({behavior:"smooth",block:"center"}); r.classList.add("hl"); setTimeout(function(){r.classList.remove("hl")},1600) } });
   document.getElementById("pv").onclick = function(){ if(mi>0){mi--;draw()} };
   document.getElementById("nx").onclick = function(){ if(mi<months.length-1){mi++;draw()} };
 }
